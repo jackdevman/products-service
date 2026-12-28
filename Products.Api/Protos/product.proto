@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+option csharp_namespace = "Products.Api.Contracts";
+
+package products.v1;
+
+service ProductService {
+	rpc CreateProduct (CreateProductRequest) returns (ProductResponse);
+	rpc GetProduct (GetProductRequest) returns (ProductResponse);
+	rpc ListProducts (ListProductsRequest) returns (ListProductsResponse);
+	rpc UpdateProduct (UpdateProductRequest) returns (ProductResponse);
+	rpc DeactivateProduct (DeactivateProductRequest) returns (DeactivateProductResponse);
+}
+
+message ProductResponse {
+	int32 id = 1;
+	string item_code = 2;
+	string description = 3;
+	string condition = 4;
+	int64 price_centavos = 5;
+	int64 cost_centavos = 6;
+	bool is_active = 7;
+}
+
+message CreateProductRequest {
+	string item_code = 1;
+	string description = 2;
+	string condition = 3;
+	int64 price_centavos = 4;
+	int64 cost_centavos = 5;
+}
+
+message GetProductRequest {
+	int32 id = 1;
+}
+
+message ListProductsRequest {
+	int32 page = 1;
+	int32 page_size = 2;
+	string search = 3;
+	bool include_inactive = 4;
+}
+
+message ListProductsResponse {
+	repeated ProductResponse products = 1;
+	int32 total_count = 2;
+}
+
+message UpdateProductRequest {
+	int32 id = 1;
+	string description = 2;
+	string condition = 3;
+	int64 price_centavos = 4;
+	int64 cost_centavos = 5;
+}
+
+message DeactivateProductRequest {
+	int32 id = 1;
+}
+
+message DeactivateProductResponse {}
